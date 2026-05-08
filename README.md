@@ -1,6 +1,6 @@
-# Team Pulse Course Repo
+# Engineering Agentic Workflows Course Repo
 
-This folder contains the frontend project used in the Groundwork course **["Engineering Agentic Workflows with GitHub Copilot in VS Code."](https://groundwork--groundwork-curriculumgen.us-east5.hosted.app/learn/Rx6AZOCyYXpBcjp5aAUU)**
+This folder contains the frontend practice project used in the Groundwork course **["Engineering Agentic Workflows with GitHub Copilot in VS Code"](https://groundwork--groundwork-curriculumgen.us-east5.hosted.app/learn/Rx6AZOCyYXpBcjp5aAUU)**.
 
 The app is a small React + TypeScript + Vite codebase designed for workflow exercises such as strict typing, coverage analysis, SCSS-to-CSS migration, and multi-file implementation.
 
