@@ -1,0 +1,85 @@
+@import '../../styles/globals.scss';
+
+$avatar-size: 80px;
+$profile-border: $border-color;
+$profile-bg: $bg-card;
+
+.user-profile {
+  background-color: $profile-bg;
+  border: 1px solid $profile-border;
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  box-shadow: $shadow-sm;
+
+  .profile-header {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+    margin-bottom: $spacing-lg;
+
+    .avatar {
+      width: $avatar-size;
+      height: $avatar-size;
+      border-radius: 50%;
+      background-color: $primary;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: $font-xl;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .profile-info {
+      flex: 1;
+
+      .name {
+        font-size: $font-lg;
+        font-weight: 600;
+        color: $text-color;
+      }
+
+      .role {
+        font-size: $font-sm;
+        color: $text-muted;
+        margin-top: $spacing-xs;
+      }
+
+      .admin-badge {
+        display: inline-block;
+        background-color: $accent;
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: $radius-sm;
+        margin-top: $spacing-sm;
+      }
+    }
+  }
+
+  .profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-md;
+    padding-top: $spacing-lg;
+    border-top: 1px solid $profile-border;
+
+    .stat {
+      text-align: center;
+
+      .stat-value {
+        font-size: $font-xl;
+        font-weight: 700;
+        color: $primary;
+      }
+
+      .stat-label {
+        font-size: $font-sm;
+        color: $text-muted;
+        margin-top: $spacing-xs;
+      }
+    }
+  }
+}

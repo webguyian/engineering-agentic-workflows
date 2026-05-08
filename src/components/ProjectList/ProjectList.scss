@@ -1,0 +1,134 @@
+@import '../../styles/globals.scss';
+
+$list-bg: $bg-card;
+$list-border: $border-color;
+
+@mixin status-badge($bg, $text) {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: $bg;
+  color: $text;
+}
+
+.project-list {
+  background-color: $list-bg;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  border: 1px solid $list-border;
+
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-lg $spacing-xl;
+    border-bottom: 1px solid $list-border;
+
+    h3 {
+      font-size: $font-lg;
+      font-weight: 600;
+      color: $text-color;
+    }
+
+    .filter-controls {
+      display: flex;
+      gap: $spacing-sm;
+
+      .filter-button {
+        padding: $spacing-xs $spacing-sm;
+        border: 1px solid $list-border;
+        border-radius: $radius-md;
+        background-color: transparent;
+        color: $text-muted;
+        font-size: $font-sm;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+          border-color: $primary;
+          color: $primary;
+        }
+
+        &.active {
+          background-color: $primary;
+          border-color: $primary;
+          color: #ffffff;
+        }
+      }
+    }
+  }
+
+  .project-items {
+    .project-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: $spacing-md $spacing-xl;
+      border-bottom: 1px solid $list-border;
+      cursor: pointer;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background-color: $bg-color;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .project-info {
+        flex: 1;
+
+        .project-name {
+          font-weight: 600;
+          color: $text-color;
+          font-size: $font-base;
+        }
+
+        .project-client {
+          font-size: $font-sm;
+          color: $text-muted;
+          margin-top: $spacing-xs;
+        }
+      }
+
+      .project-meta {
+        display: flex;
+        align-items: center;
+        gap: $spacing-lg;
+
+        .project-deadline {
+          font-size: $font-sm;
+          color: $text-muted;
+        }
+
+        .status-badge {
+          &.active {
+            @include status-badge(#dcfce7, #166534);
+          }
+
+          &.on-hold {
+            @include status-badge(#fef9c3, #854d0e);
+          }
+
+          &.completed {
+            @include status-badge(#dbeafe, #1e40af);
+          }
+
+          &.at-risk {
+            @include status-badge(#fee2e2, #991b1b);
+          }
+        }
+      }
+    }
+  }
+
+  .empty-list {
+    padding: $spacing-2xl;
+    text-align: center;
+    color: $text-muted;
+    font-size: $font-sm;
+  }
+}

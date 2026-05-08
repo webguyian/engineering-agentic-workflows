@@ -1,0 +1,189 @@
+@import '../../styles/globals.scss';
+
+$card-bg: $bg-card;
+$card-shadow: $shadow-md;
+$metric-color: $primary;
+$accent-blue: #3b82f6;
+$accent-green: #22c55e;
+$accent-purple: #8b5cf6;
+
+@mixin card-base {
+  background-color: $card-bg;
+  border-radius: $radius-lg;
+  box-shadow: $card-shadow;
+  padding: $spacing-xl;
+}
+
+@mixin status-indicator($color) {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: $color;
+  display: inline-block;
+}
+
+.dashboard {
+  .dashboard-title {
+    font-size: $font-xl;
+    font-weight: 700;
+    margin-bottom: $spacing-lg;
+    color: $text-color;
+  }
+
+  .loading-state {
+    @include card-base;
+    text-align: center;
+    color: $text-muted;
+    font-size: $font-lg;
+    padding: $spacing-2xl;
+  }
+
+  .error-state {
+    @include card-base;
+    text-align: center;
+    color: $danger;
+    border: 1px solid $danger;
+    padding: $spacing-2xl;
+
+    .error-title {
+      font-size: $font-lg;
+      font-weight: 600;
+      margin-bottom: $spacing-sm;
+    }
+
+    .retry-button {
+      margin-top: $spacing-md;
+      background-color: $danger;
+      color: #ffffff;
+      border: none;
+      padding: $spacing-sm $spacing-lg;
+      border-radius: $radius-md;
+      cursor: pointer;
+      font-size: $font-sm;
+
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+  }
+
+  .empty-state {
+    @include card-base;
+    text-align: center;
+    color: $text-muted;
+    padding: $spacing-2xl;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: $spacing-lg;
+
+    .metric-card {
+      @include card-base;
+      text-align: center;
+      transition: transform 0.2s;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 42px;
+        height: 42px;
+        clip-path: polygon(0 0, 100% 0, 0 100%);
+      }
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: $shadow-lg;
+      }
+
+      .metric-icon-wrap {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: $spacing-sm;
+      }
+
+      .metric-icon {
+        font-size: $font-2xl;
+      }
+
+      .metric-value {
+        font-size: $font-2xl;
+        font-weight: 700;
+        color: $metric-color;
+      }
+
+      .metric-label {
+        font-size: $font-sm;
+        color: $text-muted;
+        margin-top: $spacing-xs;
+      }
+
+      .metric-change {
+        font-size: $font-sm;
+        margin-top: $spacing-sm;
+
+        &.positive {
+          color: $success;
+        }
+
+        &.negative {
+          color: $danger;
+        }
+      }
+
+      &.accent-1 {
+        &::before {
+          background: linear-gradient(
+            135deg,
+            rgba($accent-blue, 0.9),
+            rgba($accent-blue, 0.55)
+          );
+        }
+
+        .metric-icon-wrap {
+          background-color: rgba($accent-blue, 0.14);
+          border: 1px solid rgba($accent-blue, 0.28);
+        }
+      }
+
+      &.accent-2 {
+        &::before {
+          background: linear-gradient(
+            135deg,
+            rgba($accent-green, 0.9),
+            rgba($accent-green, 0.55)
+          );
+        }
+
+        .metric-icon-wrap {
+          background-color: rgba($accent-green, 0.14);
+          border: 1px solid rgba($accent-green, 0.28);
+        }
+      }
+
+      &.accent-3 {
+        &::before {
+          background: linear-gradient(
+            135deg,
+            rgba($accent-purple, 0.9),
+            rgba($accent-purple, 0.55)
+          );
+        }
+
+        .metric-icon-wrap {
+          background-color: rgba($accent-purple, 0.14);
+          border: 1px solid rgba($accent-purple, 0.28);
+        }
+      }
+    }
+  }
+}
