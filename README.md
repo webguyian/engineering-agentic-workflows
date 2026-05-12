@@ -1,17 +1,14 @@
 # Engineering Agentic Workflows Course Repo
 
+![Agenetic workflows cover image](./public/agentic-workflow-cover.jpg)
+
 This folder contains the frontend practice project used in the Groundwork course **["Engineering Agentic Workflows with GitHub Copilot in VS Code"](https://groundwork--groundwork-curriculumgen.us-east5.hosted.app/learn/Rx6AZOCyYXpBcjp5aAUU)**.
 
-The app is a small React + TypeScript + Vite codebase designed for workflow exercises such as strict typing, coverage analysis, SCSS-to-CSS migration, and multi-file implementation.
+The app is a small React + TypeScript + Vite codebase designed for workflow exercises such as strict typing, coverage analysis, SCSS-to-CSS migration, and multi-file orchestration.
 
 ## Repository Overview
 
-Within this workspace:
-
-- `docs/` contains the course brief, module outlines, and guided exercises.
-- `repo/` (this folder) contains the runnable React application used for hands-on tasks.
-
-Inside `repo/`:
+Within this repo:
 
 - `src/` application source code and component styles.
 - `src/components/` feature components used throughout the exercises.
@@ -28,7 +25,9 @@ Inside `repo/`:
 - ESLint
 - Sass
 
-## Common Commands
+## Available Commands
+
+Begin by installing dependencies and running the development server:
 
 ```bash
 npm install
